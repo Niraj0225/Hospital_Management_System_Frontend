@@ -1,0 +1,55 @@
+import { AreaChart } from "@mantine/charts"
+import { useEffect, useState } from "react"
+import {  getAppointmentCountByPatientId } from "../../../Service/AppointmentService"
+import { useSelector } from "react-redux"
+import { addZeroMonths } from "../../Utility/OtherUtility"
+
+const Visitis = () => {
+const[appointment, setAppointment]=useState<any[]>([])
+  const user=useSelector((state:any)=>state.user)
+  useEffect(()=>{
+    getAppointmentCountByPatientId(user.profileId).then((res)=>{
+      setAppointment(addZeroMonths(res, "month", "count"))
+    }).catch((err)=>{
+      console.log(err)
+    })
+  },[])
+
+
+
+
+const getSum=(data:any[], key:string)=>{
+    return data.reduce((sum, item)=>sum+ item[key], 0);
+}
+  return (
+    <div className="bg-violet-50 rounded-xl ">
+        <div className="flex justify-between p-5 items-center">
+            <div>
+                <div className="font-semibold">Visits</div>
+                <div className="text-xs text-gray-500">{new Date().getFullYear()}</div>
+            </div>
+            <div className="text-2xl font-bold text-violet-500">{getSum(appointment,"count")}</div>
+        </div>
+         <AreaChart
+              h={280}
+              data={appointment}
+              dataKey="month"
+              series={[
+                { name: "count", color: "violet" },
+               
+              ]}
+              strokeWidth={3}
+              withGradient
+              fillOpacity={0.70}
+              curveType="bump"
+              tickLine="none"
+              gridAxis="none"
+              withXAxis={false}
+              withYAxis={false}
+              withDots={false}
+            />
+    </div>
+  )
+}
+
+export default Visitis
