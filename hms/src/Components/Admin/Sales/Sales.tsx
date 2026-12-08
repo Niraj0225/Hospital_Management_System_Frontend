@@ -113,16 +113,7 @@ const Sales = () => {
     return Math.ceil(freqValue * duration)
   }
 
-//    const actions: SpotlightActionData[] = [
-//   {
-//     id: 'home',
-//     label: 'Home',
-//     description: 'Get to home page',
-//     onClick: () => console.log('Home'),
-//     leftSection: <HouseIcon size={24} />,
-//   },
- 
-// ];
+
 
 
   const fetchData=()=>{
@@ -135,16 +126,7 @@ const Sales = () => {
 
   }
 
-  const onEdit=(rowData:any)=>{
-      setEdit(true);
-      form.setValues({
-        ...rowData,
-        medicineId:String(rowData.medicineId),
-        batchNo:rowData.batchNo,
-        quantity:rowData.quantity,
-        expireDate:new Date(rowData.expireDate)
-      })
-  }
+
 
  
 
@@ -282,7 +264,7 @@ const Sales = () => {
                   <div className="grid grid-cols-4 gap-5">
                     {
                       data?.map((appointment)=>(
-                        <SaleCard key={appointment.id} {...appointment} onEdit={()=>onEdit(appointment)}/>
+                        <SaleCard key={appointment.id} {...appointment} onView={()=> handleDetails(appointment)}/>
                       ))
                     }
                   </div>}

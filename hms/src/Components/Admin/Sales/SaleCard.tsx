@@ -13,10 +13,11 @@ const SaleCard = ({
  buyerName,
  totalAmount,
  saleDate,
+ onView,
 }: any) => {
   
   return (
-    <div className="bg-white cursor-pointer rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-200 overflow-hidden">
+    <div onClick={onView} className="bg-white cursor-pointer rounded-xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-primary-600 transition-all duration-200 overflow-hidden">
 
       {/* Patient Details */}
       <div className="p-4" key={id}>
